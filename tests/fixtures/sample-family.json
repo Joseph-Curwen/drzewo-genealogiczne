@@ -1,0 +1,401 @@
+{
+  "$comment": "Fikcyjna rodzina Żółkiewskich i Łęckich — dane przykładowe do etapu E9. Opis przypadków: docs/sample-family.md. Format dat: 1852-03-12 | 1852-03 | 1852 | ok 1852 | przed 1900 | po 1900-05 | 1890..1895",
+  "settings": { "me_person_id": "p26", "family_name": "Żółkiewscy i Łęccy" },
+  "places": [
+    { "key": "brzezno", "name": "Brzeźno", "kind": "miejscowosc", "lat": 52.214, "lng": 22.038 },
+    { "key": "zalesie", "name": "Zalesie", "kind": "miejscowosc", "lat": 52.161, "lng": 21.912 },
+    { "key": "wolka", "name": "Wólka Łęcka", "kind": "miejscowosc", "lat": 52.243, "lng": 21.874 },
+    { "key": "parafia_brzezno", "name": "Parafia św. Wojciecha", "kind": "parafia", "details": "Brzeźno", "lat": 52.2142, "lng": 22.0391 },
+    { "key": "cmentarz_brzezno", "name": "Cmentarz parafialny w Brzeźnie", "kind": "cmentarz", "lat": 52.2161, "lng": 22.0425 },
+    { "key": "cmentarz_zalesie", "name": "Cmentarz w Zalesiu", "kind": "cmentarz", "lat": 52.1597, "lng": 21.9149 },
+    { "key": "warszawa", "name": "Warszawa", "kind": "miejscowosc", "lat": 52.2297, "lng": 21.0122 },
+    { "key": "lodz", "name": "Łódź", "kind": "miejscowosc", "lat": 51.7592, "lng": 19.456 },
+    { "key": "gdansk", "name": "Gdańsk", "kind": "miejscowosc", "lat": 54.352, "lng": 18.6466 },
+    { "key": "chicago", "name": "Chicago", "kind": "miejscowosc", "details": "Illinois, USA", "lat": 41.8781, "lng": -87.6298 }
+  ],
+  "persons": [
+    {
+      "key": "p13", "givenNames": ["Tomasz"], "surname": "Łęcki", "sex": "M", "occupation": "kowal",
+      "bio": "Kowal z Wólki Łęckiej. Według rodzinnej opowieści w 1863 roku dołączył do oddziału powstańczego.",
+      "events": [
+        { "type": "urodzenie", "date": "ok 1832", "place": "wolka" },
+        { "key": "e_powstanie", "type": "inne", "customLabel": "Udział w powstaniu styczniowym", "date": "1863", "description": "Oddział partyzancki w okolicach Brzeźna." },
+        { "type": "smierc", "date": "1895-11-02", "place": "wolka" }
+      ]
+    },
+    {
+      "key": "p14", "givenNames": ["Ewa"], "surname": "Łęcka", "birthSurname": "Mazur", "sex": "K",
+      "events": [
+        { "type": "urodzenie", "date": "1838", "place": "zalesie" },
+        { "type": "smierc", "date": "po 1900" }
+      ]
+    },
+    {
+      "key": "p01", "givenNames": ["Antoni", "Józef"], "surname": "Żółkiewski", "sex": "M", "occupation": "rolnik, sołtys Brzeźna",
+      "bio": "Trzykrotnie żonaty. Przez dwadzieścia lat sołtys Brzeźna. **Grób** zachował się na cmentarzu parafialnym.",
+      "events": [
+        { "type": "urodzenie", "date": "1852-03-12", "place": "brzezno" },
+        { "type": "chrzest", "date": "1852-03-14", "place": "parafia_brzezno" },
+        { "type": "smierc", "date": "1921-02-03", "place": "brzezno" },
+        {
+          "key": "e_pochowek_antoni", "type": "pochowek", "date": "1921-02-06", "place": "cmentarz_brzezno",
+          "cemeterySection": "A", "graveRow": "3", "graveNumber": "12", "graveLat": 52.21622, "graveLng": 22.04271
+        }
+      ]
+    },
+    {
+      "key": "p02", "givenNames": ["Marianna"], "surname": "Żółkiewska", "birthSurname": "Kowalczyk", "sex": "K",
+      "events": [
+        { "type": "urodzenie", "date": "ok 1855", "place": "zalesie" },
+        { "type": "smierc", "date": "1884-08", "place": "brzezno", "description": "Zmarła przy porodzie." }
+      ]
+    },
+    {
+      "key": "p03", "givenNames": ["Rozalia"], "surname": "Żółkiewska", "birthSurname": "Wiśniewska", "sex": "K",
+      "events": [
+        { "type": "urodzenie", "date": "1860", "place": "brzezno" },
+        { "type": "smierc", "date": "1899-12-24", "place": "brzezno" }
+      ]
+    },
+    {
+      "key": "p04", "givenNames": ["Agnieszka"], "surname": "Żółkiewska", "birthSurname": "Nowicka", "otherSurnames": ["Łęcka"], "sex": "K",
+      "bio": "Wdowa po Wojciechu Łęckim; w 1901 roku wyszła ponownie za mąż za Antoniego Żółkiewskiego.",
+      "events": [
+        { "type": "urodzenie", "date": "1868-05-20", "place": "wolka" },
+        { "type": "smierc", "date": "1940-01-15", "place": "brzezno" },
+        { "type": "pochowek", "date": "1940-01-18", "place": "cmentarz_brzezno" }
+      ]
+    },
+    {
+      "key": "p09", "givenNames": ["Wojciech"], "surname": "Łęcki", "sex": "M", "occupation": "cieśla",
+      "events": [
+        { "type": "urodzenie", "date": "1862-04-23", "place": "wolka" },
+        { "type": "smierc", "date": "1898-06", "place": "wolka" }
+      ]
+    },
+    {
+      "key": "p15", "givenNames": ["Teofila"], "surname": "Brzeska", "birthSurname": "Łęcka", "sex": "K",
+      "events": [
+        { "type": "urodzenie", "date": "1865", "place": "wolka" },
+        { "type": "smierc", "date": "1931-03-30", "place": "zalesie" }
+      ]
+    },
+    {
+      "key": "p16", "givenNames": ["Michał"], "surname": "Brzeski", "sex": "M", "occupation": "młynarz",
+      "events": [
+        { "type": "urodzenie", "date": "1860..1862", "place": "zalesie" },
+        { "type": "smierc", "date": "1925", "place": "zalesie" }
+      ]
+    },
+    {
+      "key": "p05", "givenNames": ["Jan"], "surname": "Żółkiewski", "sex": "M", "occupation": "stolarz",
+      "events": [
+        { "type": "urodzenie", "date": "1876-01-30", "place": "brzezno" },
+        { "type": "przeprowadzka", "date": "1903", "place": "lodz", "description": "Praca w fabryce mebli." },
+        { "type": "smierc", "date": "1939-09-10", "place": "lodz" }
+      ]
+    },
+    { "key": "p06", "givenNames": ["Katarzyna"], "surname": "Żółkiewska", "sex": "K", "events": [] },
+    {
+      "key": "p07", "givenNames": ["Franciszek"], "surname": "Żółkiewski", "sex": "M", "occupation": "rolnik",
+      "events": [
+        { "type": "urodzenie", "date": "1886-10-04", "place": "brzezno" },
+        { "type": "smierc", "date": "1952-07-19", "place": "brzezno" }
+      ]
+    },
+    {
+      "key": "p08", "givenNames": ["Zofia"], "surname": "Żółkiewska", "nickname": "Zosia", "sex": "K",
+      "events": [
+        { "type": "urodzenie", "date": "1889-02-11", "place": "brzezno" },
+        { "type": "emigracja", "date": "1910-04", "place": "chicago", "description": "Wyjechała do Ameryki ze statkiem z Bremy." },
+        { "type": "smierc", "date": "po 1950", "place": "chicago" }
+      ]
+    },
+    {
+      "key": "p10", "givenNames": ["Stanisław"], "surname": "Łęcki", "sex": "M", "occupation": "nauczyciel",
+      "events": [
+        { "type": "urodzenie", "date": "1890-07-07", "place": "wolka" },
+        { "type": "smierc", "date": "1944-08-14", "place": "warszawa" }
+      ]
+    },
+    {
+      "key": "p11", "givenNames": ["Helena"], "surname": "Żółkiewska", "sex": "K", "occupation": "nauczycielka",
+      "bio": "Przez całe życie uczyła w szkole w Zalesiu. Przyrodnia siostra Stanisława Łęckiego (ta sama matka) i dzieci Antoniego z pierwszych małżeństw.",
+      "events": [
+        { "type": "urodzenie", "date": "1903-09-01", "place": "brzezno" },
+        { "type": "edukacja", "date": "1921..1923", "place": "warszawa", "description": "Seminarium nauczycielskie." },
+        { "type": "smierc", "date": "1985-12-05", "place": "zalesie" }
+      ]
+    },
+    {
+      "key": "p17", "givenNames": ["Leokadia"], "surname": "Żółkiewska", "birthSurname": "Brzeska", "sex": "K",
+      "events": [
+        { "type": "urodzenie", "date": "1893-03-03", "place": "zalesie" },
+        { "type": "smierc", "date": "1970", "place": "brzezno" }
+      ]
+    },
+    {
+      "key": "p18", "givenNames": ["Bronisława"], "surname": "Łęcka", "birthSurname": "Kamińska", "sex": "K",
+      "events": [
+        { "type": "urodzenie", "date": "1895-12-08", "place": "zalesie" },
+        { "type": "smierc", "date": "1960-02-02", "place": "zalesie" },
+        { "type": "pochowek", "date": "1960-02-05", "place": "cmentarz_zalesie" }
+      ]
+    },
+    {
+      "key": "p39", "givenNames": ["Weronika"], "surname": "Żółkiewska", "birthSurname": "Lis", "sex": "K",
+      "events": [
+        { "type": "urodzenie", "date": "przed 1882" },
+        { "type": "smierc", "date": "1950", "place": "lodz" }
+      ]
+    },
+    {
+      "key": "p40", "givenNames": ["Władysław"], "surname": "Żółkiewski", "sex": "M",
+      "events": [
+        { "type": "urodzenie", "date": "1905-05-03", "place": "lodz" },
+        { "type": "sluzba_wojskowa", "date": "1939", "description": "Kampania wrześniowa." },
+        { "type": "smierc", "date": "1944-08", "place": "warszawa", "description": "Zginął w powstaniu warszawskim." }
+      ]
+    },
+    {
+      "key": "p19", "givenNames": ["Kazimierz"], "surname": "Łęcki", "nickname": "Kazik", "sex": "M", "occupation": "inżynier",
+      "events": [
+        { "type": "urodzenie", "date": "1921-01-17", "place": "zalesie" },
+        { "type": "smierc", "date": "1999-04-03", "place": "warszawa" }
+      ]
+    },
+    {
+      "key": "p20", "givenNames": ["Irena"], "surname": "Łęcka", "sex": "K",
+      "bio": "Bliźniaczka Danuty.",
+      "events": [
+        { "type": "urodzenie", "date": "1925-05-05", "place": "zalesie" },
+        { "type": "przeprowadzka", "date": "ok 1950", "place": "gdansk" },
+        { "type": "smierc", "date": "2004", "place": "gdansk" }
+      ]
+    },
+    {
+      "key": "p21", "givenNames": ["Danuta"], "surname": "Sowa", "birthSurname": "Łęcka", "sex": "K",
+      "bio": "Bliźniaczka Ireny.",
+      "events": [
+        { "type": "urodzenie", "date": "1925-05-05", "place": "zalesie" },
+        { "type": "smierc", "date": "2011-10-21", "place": "warszawa" }
+      ]
+    },
+    {
+      "key": "p22", "givenNames": ["Maria"], "surname": "Łęcka", "birthSurname": "Żółkiewska", "sex": "K",
+      "bio": "Wyszła za Kazimierza Łęckiego — byli kuzynami w drugim stopniu (wspólni pradziadkowie: Tomasz i Ewa Łęccy).",
+      "events": [
+        { "type": "urodzenie", "date": "1922-06-29", "place": "brzezno" },
+        { "type": "smierc", "date": "2008-01-12", "place": "warszawa" }
+      ]
+    },
+    {
+      "key": "p33", "givenNames": ["Henryk"], "surname": "Sowa", "sex": "M", "occupation": "kolejarz",
+      "events": [
+        { "type": "urodzenie", "date": "1920", "place": "warszawa" },
+        { "type": "smierc", "date": "1990-03-15", "place": "warszawa" }
+      ]
+    },
+    {
+      "key": "p23", "givenNames": ["Andrzej"], "surname": "Łęcki", "sex": "M", "occupation": "lekarz",
+      "events": [{ "type": "urodzenie", "date": "1948-02-14", "place": "warszawa" }]
+    },
+    {
+      "key": "p24", "givenNames": ["Barbara"], "surname": "Łęcka", "sex": "K",
+      "events": [{ "type": "urodzenie", "date": "1951-11-30", "place": "warszawa" }]
+    },
+    {
+      "key": "p32", "givenNames": ["Jerzy"], "surname": "Łęcki", "sex": "M",
+      "bio": "Ojciec nieznany. Wychowywany przez babcię Bronisławę.",
+      "events": [{ "type": "urodzenie", "date": "1946-03-21", "place": "zalesie" }]
+    },
+    {
+      "key": "p34", "givenNames": ["Krystyna"], "surname": "Sowa", "sex": "K",
+      "bio": "Adoptowana przez Danutę i Henryka Sowów w 1953 roku.",
+      "events": [{ "type": "urodzenie", "date": "1952", "place": "warszawa" }]
+    },
+    {
+      "key": "p25", "givenNames": ["Ewa"], "surname": "Wróbel", "birthSurname": "Malinowska", "otherSurnames": ["Łęcka"], "sex": "K",
+      "events": [{ "type": "urodzenie", "date": "1950-09-09", "place": "warszawa" }]
+    },
+    {
+      "key": "p27", "givenNames": ["Tadeusz"], "surname": "Wróbel", "sex": "M",
+      "events": [{ "type": "urodzenie", "date": "1945-12-01", "place": "lodz" }]
+    },
+    {
+      "key": "p30", "givenNames": ["Ryszard"], "surname": "Zając", "sex": "M",
+      "events": [{ "type": "urodzenie", "date": "1949", "place": "warszawa" }]
+    },
+    {
+      "key": "p26", "givenNames": ["Piotr"], "surname": "Łęcki", "sex": "M", "occupation": "programista",
+      "bio": "Osoba „Ja” w danych przykładowych.",
+      "events": [{ "type": "urodzenie", "date": "1974-07-22", "place": "warszawa" }]
+    },
+    {
+      "key": "p28", "givenNames": ["Magdalena"], "surname": "Wróbel", "birthSurname": "Łęcka", "sex": "K",
+      "bio": "Adoptowana przez ojczyma, Tadeusza Wróbla.",
+      "events": [{ "type": "urodzenie", "date": "1977-04-04", "place": "warszawa" }]
+    },
+    {
+      "key": "p29", "givenNames": ["Tomasz"], "surname": "Wróbel", "sex": "M",
+      "events": [{ "type": "urodzenie", "date": "1985-10-10", "place": "warszawa" }]
+    },
+    {
+      "key": "p31", "givenNames": ["Karolina"], "surname": "Zając", "sex": "K",
+      "events": [{ "type": "urodzenie", "date": "1979-01-05", "place": "warszawa" }]
+    },
+    {
+      "key": "p36", "givenNames": ["Anna"], "surname": "Łęcka", "birthSurname": "Kowalska", "sex": "K",
+      "events": [{ "type": "urodzenie", "date": "1976-03", "place": "gdansk" }]
+    },
+    { "key": "p37", "givenNames": [], "surname": "Łęcki", "sex": "N", "bio": "Dziecko zmarłe w niemowlęctwie; imię nieznane.", "events": [{ "type": "smierc", "date": "1927" }] }
+  ],
+  "unions": [
+    {
+      "key": "u00", "a": "p13", "b": "p14", "type": "malzenstwo", "end": "smierc",
+      "events": [{ "type": "slub", "date": "ok 1860", "place": "parafia_brzezno" }],
+      "children": [{ "child": "p09", "birthOrder": 1 }, { "child": "p15", "birthOrder": 2 }]
+    },
+    {
+      "key": "u01", "a": "p01", "b": "p02", "orderA": 1, "type": "malzenstwo", "end": "smierc",
+      "events": [{ "key": "e_slub_u01", "type": "slub", "date": "1875-02-07", "place": "parafia_brzezno" }],
+      "children": [{ "child": "p05", "birthOrder": 1 }, { "child": "p06", "birthOrder": 2 }]
+    },
+    {
+      "key": "u02", "a": "p01", "b": "p03", "orderA": 2, "type": "malzenstwo", "end": "smierc",
+      "events": [{ "type": "slub", "date": "1885-05", "place": "parafia_brzezno" }],
+      "children": [{ "child": "p07", "birthOrder": 1 }, { "child": "p08", "birthOrder": 2 }]
+    },
+    {
+      "key": "u04", "a": "p09", "b": "p04", "orderB": 1, "type": "malzenstwo", "end": "smierc",
+      "events": [{ "type": "slub", "date": "1889-10-12", "place": "parafia_brzezno" }],
+      "children": [{ "child": "p10" }]
+    },
+    {
+      "key": "u03", "a": "p01", "b": "p04", "orderA": 3, "orderB": 2, "type": "malzenstwo", "end": "smierc",
+      "notes": "Drugie małżeństwo wdowy Agnieszki i trzecie wdowca Antoniego.",
+      "events": [{ "type": "slub", "date": "1901-01-26", "place": "parafia_brzezno" }],
+      "children": [{ "child": "p11" }]
+    },
+    {
+      "key": "u05", "a": "p16", "b": "p15", "type": "malzenstwo", "end": "smierc",
+      "events": [{ "type": "slub", "date": "1891", "place": "zalesie" }],
+      "children": [{ "child": "p17" }]
+    },
+    {
+      "key": "u15", "a": "p05", "b": "p39", "type": "malzenstwo", "end": "smierc",
+      "events": [{ "type": "slub", "date": "1904", "place": "lodz" }],
+      "children": [{ "child": "p40" }]
+    },
+    {
+      "key": "u07", "a": "p07", "b": "p17", "type": "malzenstwo", "end": "smierc",
+      "events": [{ "type": "slub", "date": "1920-11-20", "place": "parafia_brzezno" }],
+      "children": [{ "child": "p22" }]
+    },
+    {
+      "key": "u06", "a": "p10", "b": "p18", "type": "malzenstwo", "end": "smierc",
+      "events": [{ "type": "slub", "date": "1919-06", "place": "zalesie" }],
+      "children": [
+        { "child": "p19", "birthOrder": 1 },
+        { "child": "p20", "birthOrder": 2 },
+        { "child": "p21", "birthOrder": 3 },
+        { "child": "p37", "birthOrder": 4 }
+      ]
+    },
+    {
+      "key": "u08", "a": "p19", "b": "p22", "type": "malzenstwo", "end": "smierc",
+      "notes": "Małżeństwo kuzynów w drugim stopniu.",
+      "events": [{ "key": "e_slub_u08", "type": "slub", "date": "1946-09-14", "place": "warszawa" }],
+      "children": [{ "child": "p23", "birthOrder": 1 }, { "child": "p24", "birthOrder": 2 }]
+    },
+    {
+      "key": "u12", "a": "p20", "b": null, "type": "nieznany",
+      "notes": "Ojciec nieznany.",
+      "events": [],
+      "children": [{ "child": "p32" }]
+    },
+    {
+      "key": "u13", "a": "p33", "b": "p21", "type": "malzenstwo", "end": "smierc",
+      "events": [{ "type": "slub", "date": "1949-05-21", "place": "warszawa" }],
+      "children": [{ "child": "p34", "relation": "adoptowane" }]
+    },
+    {
+      "key": "u09", "a": "p23", "b": "p25", "orderB": 1, "type": "malzenstwo", "end": "rozwod",
+      "events": [
+        { "type": "slub", "date": "1972-06-10", "place": "warszawa" },
+        { "type": "rozwod", "date": "1980" }
+      ],
+      "children": [
+        { "child": "p26", "birthOrder": 1 },
+        { "child": "p28", "birthOrder": 2, "primary": false }
+      ]
+    },
+    {
+      "key": "u10", "a": "p27", "b": "p25", "orderB": 2, "type": "malzenstwo",
+      "events": [{ "type": "slub", "date": "1983-08-20", "place": "warszawa" }],
+      "children": [
+        { "child": "p28", "relation": "adoptowane", "primary": true },
+        { "child": "p29" }
+      ]
+    },
+    {
+      "key": "u11", "a": "p30", "b": "p24", "type": "nieformalny",
+      "events": [],
+      "children": [{ "child": "p31" }]
+    },
+    {
+      "key": "u14", "a": "p26", "b": "p36", "type": "malzenstwo",
+      "events": [{ "type": "slub", "date": "2000-09-16", "place": "gdansk" }],
+      "children": []
+    }
+  ],
+  "guardianships": [{ "child": "p32", "guardian": "p18", "note": "Wychowywany przez babcię po wyjeździe matki do Gdańska." }],
+  "links": [
+    { "key": "l1", "url": "https://pl.wikipedia.org/wiki/Powstanie_styczniowe", "title": "Powstanie styczniowe — Wikipedia", "kind": "wikipedia", "persons": ["p13"] },
+    { "key": "l2", "url": "https://example.org/nekrologi/kazimierz-lecki-1999", "title": "Nekrolog: śp. Kazimierz Łęcki", "kind": "nekrolog", "persons": ["p19"] },
+    { "key": "l3", "url": "https://example.org/indeks/brzezno/malzenstwa", "title": "Indeks aktów małżeństw parafii Brzeźno", "kind": "baza", "persons": ["p01", "p02"] },
+    { "key": "l4", "url": "https://example.org/groby/brzezno/a-3-12", "title": "Grób Antoniego Żółkiewskiego", "kind": "grob", "persons": ["p01"] },
+    { "key": "l5", "url": "https://example.org/kronika-zalesia/szkola", "title": "Kronika szkoły w Zalesiu", "kind": "artykul", "note": "Wspomnienie o nauczycielce Helenie Żółkiewskiej.", "persons": ["p11"] }
+  ],
+  "citations": [
+    { "event": "e_slub_u01", "link": "l3", "page": 7, "reference": "akt małżeństwa nr 14/1875" },
+    { "event": "e_pochowek_antoni", "link": "l4" },
+    { "event": "e_powstanie", "link": "l1", "note": "Tło historyczne; udział znany z przekazu rodzinnego." },
+    { "person": "p19", "link": "l2" },
+    { "union": "u08", "link": "l3", "reference": "zapowiedzi 1946", "note": "Dyspensa z powodu pokrewieństwa." }
+  ],
+  "media": [
+    {
+      "key": "m_portret", "file": "portret-antoni", "mime": "image/webp", "kind": "portret", "caption": "Antoni Żółkiewski — portret (zdjęcie przykładowe)", "date": "ok 1900", "place": "brzezno", "width": 1000, "height": 1300,
+      "tags": [{"person": "p01", "face": {"x": 0.35, "y": 0.2846, "w": 0.3, "h": 0.2654}}],
+      "profileOf": [{"person": "p01", "crop": {"x": 0.24, "y": 0.215, "w": 0.52, "h": 0.4}}]
+    },
+    {
+      "key": "m_rodzinne", "file": "rodzinne", "mime": "image/webp", "kind": "rodzinne", "caption": "Antoni i Rozalia z dziećmi, Franciszkiem i Zofią (zdjęcie przykładowe)", "date": "ok 1895", "place": "brzezno", "width": 1600, "height": 1100,
+      "tags": [{"person": "p01", "face": {"x": 0.2156, "y": 0.2227, "w": 0.1062, "h": 0.1777}}, {"person": "p03", "face": {"x": 0.425, "y": 0.2545, "w": 0.1, "h": 0.1673}}, {"person": "p07", "face": {"x": 0.6238, "y": 0.4164, "w": 0.0775, "h": 0.1296}}, {"person": "p08", "face": {"x": 0.7781, "y": 0.4591, "w": 0.0688, "h": 0.115}}]
+    },
+    {
+      "key": "m_nagrobek", "file": "nagrobek", "mime": "image/webp", "kind": "nagrobek", "caption": "Grób Antoniego na cmentarzu parafialnym (zdjęcie zastępcze)", "date": "2019", "place": "cmentarz_brzezno", "width": 1200, "height": 1600, "event": "e_pochowek_antoni",
+      "tags": [{"person": "p01"}]
+    },
+    {
+      "key": "m_metryka", "file": "metryka-chrztu", "mime": "image/webp", "kind": "dokument", "caption": "Metryka chrztu Antoniego, 1852 (skan zastępczy)", "date": "1852-03-14", "place": "parafia_brzezno", "width": 1800, "height": 2400,
+      "transcription": "Anno Domini 1852 die 14 Martii baptisatus est infans masculini sexus, natus die 12 Martii, cui nomina imposita sunt Antonius Josephus. Pater: Adalbertus Żółkiewski, agricola. Patrini fuerunt…\n\n(Tekst przykładowy)",
+      "translation": "Działo się we wsi Brzeźno dnia czternastego marca roku tysiąc osiemset pięćdziesiątego drugiego. Stawił się Wojciech Żółkiewski, rolnik, i okazał nam dziecię płci męskiej, urodzone dnia dwunastego marca, któremu na chrzcie świętym nadano imiona Antoni Józef. Rodzicami chrzestnymi byli…",
+      "tags": []
+    },
+    {
+      "key": "m_zrzut", "file": "zrzut-bazy", "mime": "image/webp", "kind": "dokument", "caption": "Zrzut ekranu z bazy genealogicznej — Jan Żółkiewski (zastępczy)", "width": 1440, "height": 900,
+      "tags": []
+    },
+    {
+      "key": "m_akt_slubu", "file": "akt-slubu", "mime": "application/pdf", "kind": "dokument", "caption": "Księga małżeństw parafii Brzeźno, 1875 (PDF przykładowy)", "date": "1875", "place": "parafia_brzezno", "pageCount": 3,
+      "tags": []
+    }
+  ],
+  "mediaCitations": [
+    { "eventOf": {"person": "p01", "type": "chrzest"}, "media": "m_metryka", "reference": "akt chrztu nr 23/1852" },
+    { "event": "e_slub_u01", "media": "m_akt_slubu", "page": 2, "reference": "Księga małżeństw 1875, akt nr 14" },
+    { "eventOf": {"person": "p05", "type": "urodzenie"}, "media": "m_zrzut", "reference": "Przykładowa baza genealogiczna — akt 7/1876" }
+  ]
+}

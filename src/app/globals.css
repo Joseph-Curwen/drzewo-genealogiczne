@@ -1,0 +1,737 @@
+@import "tailwindcss";
+
+/*
+  Tokeny kolorów — „Bursztyn” (decyzja właściciela 12.11.2026, docs/design/propozycja-bursztyn.html;
+  wcześniej propozycja A „Szałwia”). Ciepłe tło, miodowy akcent, nocą ciemny brąz.
+*/
+:root {
+  --bg: #f7f2ea;
+  --surface: #fffdf9;
+  --fg: #2a2118;
+  --muted: #75675a;
+  --border: #e9dfcf;
+  --accent: #985a06;
+  --accent-soft: #f8ebd0;
+  --sel-halo: rgba(214, 150, 40, 0.34);
+  --on-accent: #ffffff;
+  --danger: #b4364a;
+  --danger-soft: #fbe9ec;
+  --male: #4f84bd;
+  --female: #cf6f86;
+  --unknown: #a89f93;
+  --avatar-bg: #f3ece0;
+  --line: #a8977f;
+  --line2: #7d9a5c;
+  --line3: #b86a4e;
+  --dots: #e6dccb;
+  --glow: rgba(240, 190, 90, 0.3);
+  /* Wachlarz przodków: cztery gałęzie dziadków (tło pod tekstem --fg). */
+  --fan-0: #f6dca4;
+  --fan-1: #d9e3bd;
+  --fan-2: #c9dceb;
+  --fan-3: #f1d2d2;
+  /* Te same gałęzie na drzewie: pasek na karcie i legenda. */
+  --gal-0: #dd9a1b;
+  --gal-1: #7f9c3a;
+  --gal-2: #3f86bb;
+  --gal-3: #cc5f78;
+  --shadow: 0 10px 30px rgba(50, 35, 20, 0.11), 0 1px 2px rgba(50, 35, 20, 0.07);
+  --shadow-sm: 0 1px 2px rgba(50, 35, 20, 0.07), 0 4px 12px rgba(50, 35, 20, 0.06);
+  /* Logo: stałe kolory marki, takie same w dzień i w nocy. */
+  --logo-a: #e2a23a;
+  --logo-b: #a05f06;
+  --radius: 14px;
+  --radius-lg: 18px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1c1814;
+    --surface: #29221c;
+    --fg: #f3eadf;
+    --muted: #ad9e8d;
+    --border: #3b3229;
+    --accent: #ecb252;
+    --accent-soft: #3e2f16;
+    --sel-halo: rgba(236, 178, 82, 0.36);
+    --on-accent: #261a06;
+    --danger: #e98a99;
+    --danger-soft: #3a2226;
+    --male: #86b3e6;
+    --female: #e79bb0;
+    --unknown: #91877a;
+    --avatar-bg: #332b23;
+    --line: #7d6e5d;
+    --line2: #9bb574;
+    --line3: #d48a6c;
+    --dots: #2e2720;
+    --glow: rgba(236, 178, 82, 0.13);
+    --fan-0: #5c4418;
+    --fan-1: #414d2b;
+    --fan-2: #2c4559;
+    --fan-3: #5b363c;
+    --gal-0: #e3a93a;
+    --gal-1: #a3bf62;
+    --gal-2: #6caee0;
+    --gal-3: #e58aa0;
+    --shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.25);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #1c1814;
+  --surface: #29221c;
+  --fg: #f3eadf;
+  --muted: #ad9e8d;
+  --border: #3b3229;
+  --accent: #ecb252;
+  --accent-soft: #3e2f16;
+  --sel-halo: rgba(236, 178, 82, 0.36);
+  --on-accent: #261a06;
+  --danger: #e98a99;
+  --danger-soft: #3a2226;
+  --male: #86b3e6;
+  --female: #e79bb0;
+  --unknown: #91877a;
+  --avatar-bg: #332b23;
+  --line: #7d6e5d;
+  --line2: #9bb574;
+  --line3: #d48a6c;
+  --dots: #2e2720;
+  --glow: rgba(236, 178, 82, 0.13);
+  --fan-0: #5c4418;
+  --fan-1: #414d2b;
+  --fan-2: #2c4559;
+  --fan-3: #5b363c;
+  --gal-0: #e3a93a;
+  --gal-1: #a3bf62;
+  --gal-2: #6caee0;
+  --gal-3: #e58aa0;
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.25);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-male: var(--male);
+  --color-female: var(--female);
+  --color-unknown: var(--unknown);
+  --color-avatar: var(--avatar-bg);
+  /* Żarówka na karcie (ciekawostka): bursztyn z palety gałęzi, ciemny rysunek w obu motywach. */
+  --color-bulb: var(--gal-0);
+  --color-on-bulb: #2a1c05;
+  --font-sans: var(--font-figtree), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius-card: var(--radius);
+  --radius-sheet: var(--radius-lg);
+  --shadow-card: var(--shadow);
+  --shadow-soft: var(--shadow-sm);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ───────────── Płótno drzewa (React Flow) — wzorzec: docs/design/propozycja-a-szalwia.html ───────────── */
+
+.drzewo-flow {
+  --xy-background-color: var(--bg);
+  --xy-background-pattern-dots-color: var(--dots);
+}
+/* Bursztyn: ciepła poświata u góry płótna (nieruchoma względem ekranu, pod kropkami tła). */
+.drzewo-flow .react-flow__background {
+  background-image: radial-gradient(ellipse 70% 55% at 50% 0%, var(--glow), transparent 70%);
+}
+.drzewo-flow .react-flow__nodes {
+  z-index: 1;
+}
+.drzewo-flow .react-flow__viewport-portal {
+  z-index: 0;
+  pointer-events: none;
+}
+.drzewo-flow .react-flow__node {
+  cursor: pointer;
+}
+.drzewo-flow .react-flow__node:focus-visible {
+  outline: none;
+}
+.drzewo-flow .react-flow__node:focus-visible > * {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* Miniatura drzewa: pasy pokoleń, wyróżnione osoby w akcencie, ramka = widoczny fragment. */
+.miniatura .pasy {
+  fill: var(--line);
+}
+.miniatura .przygaszone {
+  opacity: 0.35;
+}
+.miniatura .wyroznione {
+  fill: var(--accent);
+}
+.miniatura text {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--fg);
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  pointer-events: none;
+  user-select: none;
+}
+.miniatura .wybrana {
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 2;
+  pointer-events: none;
+}
+.miniatura .ramka {
+  fill: color-mix(in srgb, var(--accent) 18%, transparent);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  cursor: grab;
+}
+.miniatura .ramka.cala {
+  fill: transparent;
+}
+.miniatura .ramka:active {
+  cursor: grabbing;
+}
+
+.tree-lines .ln {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: opacity 0.2s;
+}
+.tree-lines .ln.s2 {
+  stroke: var(--line2);
+}
+.tree-lines .ln.s3 {
+  stroke: var(--line3);
+}
+.tree-lines .ln.sec {
+  stroke-dasharray: 5 4;
+}
+/* Linie wybranej osoby: rodzice, partnerzy, dzieci — rysowane drugi raz nad pozostałymi. */
+.tree-lines .ln.sel {
+  stroke: var(--accent);
+  stroke-width: 3.2;
+}
+.tree-lines .ln.sel.sel-daleko {
+  stroke-width: 9;
+}
+.tree-lines .dot {
+  fill: var(--line);
+  stroke: var(--bg);
+  stroke-width: 2;
+  transition: opacity 0.2s;
+}
+.tree-lines .dot.s2 {
+  fill: var(--line2);
+}
+.tree-lines .dot.s3 {
+  fill: var(--line3);
+}
+.tree-lines .dot.sel {
+  fill: var(--accent);
+}
+.tree-lines .lbl {
+  font: 600 10px var(--font-sans);
+  text-anchor: middle;
+  fill: var(--muted);
+}
+/* Nazwiska rodzin nad oddalonym drzewem: obrys w kolorze tła, żeby były czytelne na kartach i liniach. Klikalne tylko litery. */
+.nazwiska-z-daleka {
+  z-index: 2;
+  pointer-events: none;
+}
+.nazwiska-z-daleka text {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--fg);
+  stroke: var(--surface);
+  stroke-linejoin: round;
+  paint-order: stroke;
+  pointer-events: all;
+  cursor: pointer;
+  user-select: none;
+}
+.nazwiska-z-daleka text.wybrane,
+.nazwiska-z-daleka text:hover {
+  fill: var(--accent);
+}
+.tree-lines .hit {
+  fill: transparent;
+  pointer-events: all;
+  cursor: help;
+}
+.tree-lines .dim {
+  opacity: 0.12;
+}
+
+/* ───────────── Edycja: pinezka mapy (Leaflet divIcon), animacja przeliczenia układu ───────────── */
+.pin-ikona span {
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--accent);
+  border: 3px solid var(--surface);
+  box-shadow: var(--shadow-sm);
+  transform: rotate(-45deg);
+}
+.leaflet-container {
+  font: inherit;
+}
+/* Mapa miejsc (E6): licznik w pinezce, grupy pinezek, wybrane miejsce. */
+.pin-ikona b {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  transform: rotate(45deg);
+  color: var(--on-accent);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+.pin-grupa span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 3px solid var(--surface);
+  box-shadow: var(--shadow-sm);
+  font-size: 13px;
+  font-weight: 700;
+}
+/* Nazwa miejsca przy pinezce (dymek Leafletu bez ramki i strzałki); szerokość liczy labelWidth() w cluster-map.tsx. */
+.leaflet-tooltip.pin-podpis {
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 1px 7px;
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: 0;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  color: var(--fg);
+  box-shadow: var(--shadow-sm);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.leaflet-tooltip.pin-podpis::before {
+  display: none;
+}
+.pin-wybrana span {
+  outline: 3px solid var(--fg);
+  outline-offset: 1px;
+}
+.pin-numer span {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 4px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 2px solid var(--surface);
+  box-shadow: var(--shadow-sm);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.leaflet-overlay-pane path.trasa-zycia {
+  stroke: var(--accent);
+}
+.leaflet-overlay-pane path.linia-przeprowadzki {
+  stroke: var(--accent);
+  stroke-linecap: round;
+}
+.suwak {
+  accent-color: var(--accent);
+}
+.kat-urodzenia { background: var(--accent); }
+.kat-sluby { background: var(--line3); }
+.kat-zamieszkanie { background: var(--male); }
+.kat-zgony { background: var(--muted); }
+.kat-pochowki { background: var(--fg); }
+.kat-inne { background: var(--unknown); }
+/* Tło historyczne osi czasu: pas wydarzenia za paskami życia i jego znak pod skalą lat. */
+.tlo-okres {
+  background: color-mix(in srgb, var(--line3) 11%, transparent);
+}
+.tlo-znak {
+  background: color-mix(in srgb, var(--line3) 30%, transparent);
+  border-left: 2px solid var(--line3);
+}
+/* Kalendarz rocznic: znak rodzaju obok tekstu (tekst zawsze mówi, co to jest). */
+.kat-urodziny { background: var(--accent); }
+.kat-slub { background: var(--line3); }
+.kat-smierc { background: var(--muted); }
+.drzewo-anim .react-flow__node {
+  transition: transform 240ms ease-out;
+}
+.drzewo-anim .tree-lines {
+  animation: linie-pojaw 260ms ease-out;
+}
+@keyframes linie-pojaw {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.tree-lines .guard {
+  fill: none;
+  stroke: var(--line3);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+/*
+  Zaznaczona osoba na płótnie (uwaga właściciela 8.11.2026: obwódka 2 px była za słabo widoczna w obu motywach):
+  gruba obwódka w kolorze akcentu + szeroka poświata. Na dalekim zbliżeniu karty są mniejsze na ekranie,
+  więc grubości rosną, żeby na ekranie wyglądały podobnie.
+*/
+.karta-wybrana {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 9px var(--sel-halo),
+    var(--shadow);
+}
+.karta-wybrana.karta-daleko {
+  outline-width: 9px;
+  outline-offset: 7px;
+  box-shadow: 0 0 0 30px var(--sel-halo);
+}
+
+/* Kliknięte nazwisko: z daleka karty tej rodziny wypełnione akcentem — widać je na pierwszy rzut oka. */
+.karta-rodziny {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Oś czasu rodziny (E6): niepewny początek/koniec życia — wygaszona krawędź paska; osoba żyjąca — otwarty koniec. */
+.pasek-od {
+  mask-image: linear-gradient(to right, transparent, #000 22px);
+}
+.pasek-do {
+  mask-image: linear-gradient(to left, transparent, #000 22px);
+}
+.pasek-od.pasek-do {
+  mask-image: linear-gradient(to right, transparent, #000 22px, #000 calc(100% - 22px), transparent);
+}
+.pasek-zyje {
+  border-right-width: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/*
+  ───────────── Miękkie animacje (prośba właściciela 12.11.2026) ─────────────
+  Tylko opacity / transform (bez przeliczania układu strony), krótkie, jednorazowe. „Ogranicz ruch” w systemie wyłącza
+  je regułą prefers-reduced-motion u góry pliku.
+*/
+@keyframes wejscie {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes wejscie-z-boku {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+@keyframes pojaw {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes okno {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+@keyframes wybor {
+  from {
+    box-shadow: 0 0 0 0 var(--sel-halo);
+  }
+}
+.anim-wejscie {
+  animation: wejscie 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.anim-wejscie-2 {
+  animation: wejscie 320ms 70ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.anim-pojaw {
+  animation: pojaw 180ms ease-out both;
+}
+.anim-okno {
+  animation: okno 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+/* Karta osoby: telefon — wysuwa się od dołu, komputer — od prawej. */
+.anim-arkusz {
+  animation: wejscie 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@media (min-width: 640px) {
+  .anim-arkusz {
+    animation-name: wejscie-z-boku;
+  }
+}
+.karta-wybrana {
+  animation: wybor 320ms ease-out;
+}
+/* Karty na płótnie: lekkie uniesienie pod kursorem (tylko urządzenia z myszą). */
+@media (hover: hover) {
+  .drzewo-flow .react-flow__node [data-testid="karta"] {
+    transition:
+      opacity 200ms,
+      box-shadow 200ms,
+      transform 200ms;
+  }
+  .drzewo-flow .react-flow__node:hover [data-testid="karta"] {
+    transform: translateY(-2px);
+  }
+  .drzewo-flow .react-flow__node:hover [data-testid="karta"]:not(.karta-wybrana) {
+    box-shadow: var(--shadow);
+  }
+}
+
+/* Ekran logowania: ta sama ciepła poświata co nad drzewem. */
+.tlo-logowania {
+  background-image: radial-gradient(ellipse 80% 60% at 50% 0%, var(--glow), transparent 70%);
+}
+
+/* ───────────── Wachlarz przodków ───────────── */
+.wachlarz path {
+  stroke: var(--bg);
+  stroke-width: 2;
+  transition: filter 150ms;
+}
+.wachlarz text {
+  fill: var(--fg);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-anchor: middle;
+  pointer-events: none;
+}
+.wachlarz .lata {
+  font-weight: 400;
+  opacity: 0.8;
+}
+.wachlarz .pole {
+  pointer-events: all;
+  cursor: pointer;
+  outline: none;
+}
+.wachlarz .galaz-0 path { fill: var(--fan-0); }
+.wachlarz .galaz-1 path { fill: var(--fan-1); }
+.wachlarz .galaz-2 path { fill: var(--fan-2); }
+.wachlarz .galaz-3 path { fill: var(--fan-3); }
+.wachlarz .pole:hover path {
+  filter: brightness(0.94);
+}
+.wachlarz .pole:focus-visible path,
+.wachlarz path.wybrane {
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+.wachlarz path.wybrane {
+  fill: none;
+  pointer-events: none;
+}
+.wachlarz .nieznane path {
+  fill: transparent;
+  stroke: var(--border);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+}
+.wachlarz .nieznane text {
+  fill: var(--muted);
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* ───────────── Galeria: wiersze o wspólnej wysokości, szerokość kafelka wg proporcji pliku ───────────── */
+.galeria-siatka {
+  --wysokosc: 140px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 12px;
+}
+.galeria-siatka > li {
+  flex: var(--proporcja) 1 calc(var(--proporcja) * var(--wysokosc));
+  max-width: calc(var(--proporcja) * var(--wysokosc) * 1.6);
+}
+@media (min-width: 640px) {
+  .galeria-siatka {
+    --wysokosc: 210px;
+    gap: 22px 16px;
+  }
+}
+
+/* ───────────── Samouczek „Co tu można zobaczyć?”: rysunki na kaflach pojawiają się krok po kroku, raz ───────────── */
+@keyframes krok-znika {
+  to {
+    opacity: 0.16;
+  }
+}
+@keyframes krok-wyskok {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+.krok {
+  animation: wejscie 300ms calc(var(--od, 0ms) + var(--i) * 130ms) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.krok-wyskok {
+  animation-name: krok-wyskok;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.krok-znika {
+  animation: krok-znika 320ms calc(var(--od, 0ms) + var(--i) * 130ms) ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .krok {
+    animation: none;
+  }
+  .krok-znika {
+    animation: none;
+    opacity: 0.16;
+  }
+}
+
+/*
+  „Większe litery” (ciasteczko `litery`, przełącznik „Aa”): tekst większy o 15 procent. Rozmiary Tailwinda przez zmienne, rozmiary
+  podane w pikselach (`text-[13px]`) po jednej regule na każdy — test `text-size.test.ts` pilnuje, że żadnego nie brakuje.
+  Bez zmian zostają: pasek górny (`.bez-skali` — nie zmieściłby się w jednym wierszu) i karty na płótnie drzewa (mają
+  stałe wymiary i własne przybliżanie).
+*/
+html[data-litery="duze"] {
+  --text-xs: 0.8625rem;
+  --text-sm: 1.0062rem;
+  --text-base: 1.15rem;
+  --text-lg: 1.2937rem;
+  --text-xl: 1.4375rem;
+  --text-2xl: 1.725rem;
+  --text-3xl: 2.1562rem;
+}
+html[data-litery="duze"] body {
+  font-size: 1.15rem;
+}
+html[data-litery="duze"] .bez-skali,
+html[data-litery="duze"] .react-flow__viewport {
+  font-size: 1rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+}
+html[data-litery="duze"] [class~="text-[9px]"]:not(.bez-skali *, .react-flow__viewport *) {
+  font-size: 10.5px;
+}
+html[data-litery="duze"] [class~="text-[9.5px]"]:not(.bez-skali *, .react-flow__viewport *) {
+  font-size: 11px;
+}
+html[data-litery="duze"] [class~="text-[10px]"]:not(.bez-skali *, .react-flow__viewport *) {
+  font-size: 11.5px;
+}
+html[data-litery="duze"] [class~="text-[11px]"]:not(.bez-skali *, .react-flow__viewport *) {
+  font-size: 12.5px;
+}
+html[data-litery="duze"] [class~="text-[11.5px]"]:not(.bez-skali *, .react-flow__viewport *) {
+  font-size: 13px;
+}
+html[data-litery="duze"] [class~="text-[12px]"]:not(.bez-skali *, .react-flow__viewport *) {
+  font-size: 14px;
+}
+html[data-litery="duze"] [class~="text-[12.5px]"]:not(.bez-skali *, .react-flow__viewport *) {
+  font-size: 14.5px;
+}
+html[data-litery="duze"] [class~="text-[13px]"]:not(.bez-skali *, .react-flow__viewport *) {
+  font-size: 15px;
+}
+html[data-litery="duze"] [class~="text-[13.5px]"]:not(.bez-skali *, .react-flow__viewport *) {
+  font-size: 15.5px;
+}
+html[data-litery="duze"] [class~="text-[14px]"]:not(.bez-skali *, .react-flow__viewport *) {
+  font-size: 16px;
+}
+html[data-litery="duze"] [class~="text-[15px]"]:not(.bez-skali *, .react-flow__viewport *) {
+  font-size: 17px;
+}
+html[data-litery="duze"] [class~="text-[17px]"]:not(.bez-skali *, .react-flow__viewport *) {
+  font-size: 19.5px;
+}
+html[data-litery="duze"] [class~="text-[18px]"]:not(.bez-skali *, .react-flow__viewport *) {
+  font-size: 20.5px;
+}
+html[data-litery="duze"] [class~="text-[22px]"]:not(.bez-skali *, .react-flow__viewport *) {
+  font-size: 25.5px;
+}
+html[data-litery="duze"] [class~="text-[30px]"]:not(.bez-skali *, .react-flow__viewport *) {
+  font-size: 34.5px;
+}

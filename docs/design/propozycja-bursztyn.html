@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}</style>
+<title>Ciepłe palety Drzewa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Układ: jedna kolumna; każda propozycja = ramka z makietą aplikacji (pasek, płótno drzewa, karta osoby). */
+:root {
+  --page-bg: #f6f3ef;
+  --page-fg: #241f1a;
+  --page-muted: #6f655b;
+  --page-border: #e2dad0;
+  --page-chip: #ffffff;
+  --font-page: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --page-bg: #181513; --page-fg: #f0e9e1; --page-muted: #a69a8d; --page-border: #37302a; --page-chip: #26211d; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --page-bg: #181513; --page-fg: #f0e9e1; --page-muted: #a69a8d; --page-border: #37302a; --page-chip: #26211d; color-scheme: dark; }
+
+body { background: var(--page-bg); color: var(--page-fg); font: 15px/1.55 var(--font-page); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 40px; }
+h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.15; margin: 0 0 10px; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; max-width: 65ch; }
+.lead { color: var(--page-muted); font-size: 16px; }
+.note { color: var(--page-muted); font-size: 13px; }
+.prop { display: flex; flex-direction: column; gap: 12px; }
+.prop-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 20px; }
+.prop-head p { color: var(--page-muted); }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--page-muted); }
+.switch { display: inline-flex; border: 1px solid var(--page-border); border-radius: 999px; background: var(--page-chip); padding: 3px; gap: 2px; }
+.switch button { font: 600 13px var(--font-page); color: var(--page-muted); background: none; border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--page-fg); color: var(--page-bg); }
+.switch button:focus-visible { outline: 2px solid var(--page-fg); outline-offset: 2px; }
+ul.wow { margin: 0; padding-left: 20px; max-width: 65ch; display: flex; flex-direction: column; gap: 6px; }
+
+/* ───── Makieta: tokeny każdej propozycji (dzień, noc) ───── */
+.mock {
+  color-scheme: inherit;
+  --r: 12px; --font: "Inter", system-ui, sans-serif; --canvas: var(--bg);
+  background: var(--bg); color: var(--fg); font-family: var(--font);
+  border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+  box-shadow: 0 18px 50px light-dark(rgba(40, 28, 16, 0.12), rgba(0, 0, 0, 0.5));
+}
+.mock[data-p="szalwia"] {
+  --bg: light-dark(#f4f5f8, #1a1c21); --surface: light-dark(#ffffff, #23262d); --fg: light-dark(#1b1f29, #e9ebf0);
+  --muted: light-dark(#6a7180, #9aa1ad); --border: light-dark(#e2e5ec, #31353e);
+  --accent: light-dark(#2e7c76, #62b7b0); --accent-soft: light-dark(#e3f1ef, #1f3634); --on-accent: light-dark(#ffffff, #0f1a19);
+  --halo: light-dark(rgba(46,124,118,.3), rgba(98,183,176,.38));
+  --male: light-dark(#5b8fd0, #82b1ea); --female: light-dark(#d57a98, #e39ab6);
+  --line: light-dark(#8a93a3, #6b7383); --dots: light-dark(#d7dbe3, #2c3038);
+  --canvas: radial-gradient(var(--dots) 1px, transparent 1.4px) 0 0 / 18px 18px, var(--bg);
+}
+.mock[data-p="bursztyn"] {
+  --font: "Figtree", system-ui, sans-serif; --r: 14px;
+  --bg: light-dark(#f7f2ea, #1c1814); --surface: light-dark(#fffdf9, #29221c); --fg: light-dark(#2a2118, #f3eadf);
+  --muted: light-dark(#75675a, #ad9e8d); --border: light-dark(#e9dfcf, #3b3229);
+  --accent: light-dark(#a05f06, #ecb252); --accent-soft: light-dark(#f8ebd0, #3e2f16); --on-accent: light-dark(#ffffff, #261a06);
+  --halo: light-dark(rgba(214,150,40,.34), rgba(236,178,82,.36));
+  --male: light-dark(#4f84bd, #86b3e6); --female: light-dark(#cf6f86, #e79bb0);
+  --line: light-dark(#a8977f, #7d6e5d); --dots: light-dark(#e6dccb, #2e2720);
+  --canvas: radial-gradient(ellipse 70% 60% at 50% 0%, light-dark(rgba(240,190,90,.30), rgba(236,178,82,.13)), transparent 70%),
+            radial-gradient(var(--dots) 1px, transparent 1.4px) 0 0 / 18px 18px, var(--bg);
+}
+.mock[data-p="jarzebina"] {
+  --bg: light-dark(#f8f2ee, #1d1716); --surface: light-dark(#ffffff, #2b2220); --fg: light-dark(#2b1f1c, #f4e9e5);
+  --muted: light-dark(#78655f, #b09c96); --border: light-dark(#ecdfd8, #3f312e);
+  --accent: light-dark(#b23f26, #f39073); --accent-soft: light-dark(#fbe5dd, #42241c); --on-accent: light-dark(#ffffff, #2b0f08);
+  --halo: light-dark(rgba(196,78,48,.28), rgba(243,144,115,.34));
+  --male: light-dark(#4a7fb5, #84b0e2); --female: light-dark(#b0609a, #dc97c6);
+  --line: light-dark(#ab968d, #836f68); --dots: light-dark(#eadcd4, #2f2523);
+  --canvas: linear-gradient(180deg, light-dark(rgba(243,160,120,.16), rgba(243,144,115,.07)), transparent 55%), var(--bg);
+}
+.mock[data-p="sliwka"] {
+  --font: "Plus Jakarta Sans", system-ui, sans-serif; --r: 16px;
+  --bg: light-dark(#f6f0f1, #1a1418); --surface: light-dark(#fffefe, #281e25); --fg: light-dark(#281b23, #f4e9ef);
+  --muted: light-dark(#74636d, #ad9ba5); --border: light-dark(#eaddE2, #3d2f38);
+  --accent: light-dark(#7b2a5a, #e6bd66); --accent-soft: light-dark(#f5e3ec, #3c2f17); --on-accent: light-dark(#ffffff, #281c05);
+  --halo: light-dark(rgba(140,50,100,.26), rgba(230,189,102,.34));
+  --male: light-dark(#4e7fba, #86aee4); --female: light-dark(#d0708a, #e896ad);
+  --line: light-dark(#b0924f, #a98b4a); --dots: light-dark(#eadde2, #30252c);
+  --canvas: radial-gradient(ellipse 60% 70% at 15% 0%, light-dark(rgba(190,90,140,.16), rgba(160,70,120,.22)), transparent 70%),
+            radial-gradient(ellipse 60% 70% at 90% 100%, light-dark(rgba(225,180,90,.20), rgba(230,189,102,.10)), transparent 70%), var(--bg);
+}
+
+.bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: color-mix(in srgb, var(--surface) 86%, transparent); border-bottom: 1px solid var(--border); }
+.bar .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.bar .brand svg { color: var(--accent); flex: none; }
+.bar nav { display: flex; gap: 2px; margin-left: 8px; min-width: 0; overflow: hidden; }
+.bar nav span { font-size: 13px; font-weight: 500; color: var(--muted); padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+.bar nav span.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.bar .btn { margin-left: auto; }
+.btn { font: 600 13px var(--font); background: var(--accent); color: var(--on-accent); border-radius: 999px; padding: 7px 14px; white-space: nowrap; }
+.btn.ghost { background: var(--surface); color: var(--fg); border: 1px solid var(--border); }
+
+.body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; }
+.scroll { overflow-x: auto; background: var(--canvas); min-width: 0; }
+.canvas { position: relative; width: 800px; height: 370px; margin: 0 auto; }
+.canvas svg { position: absolute; inset: 0; }
+.ln { fill: none; stroke: var(--line); stroke-width: 1.6; stroke-linecap: round; }
+.dot { fill: var(--line); stroke: var(--bg); stroke-width: 2; }
+.card { position: absolute; width: 168px; height: 56px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 10px;
+  background: var(--surface); border: 1.5px solid var(--sex); border-radius: var(--r);
+  box-shadow: 0 1px 2px light-dark(rgba(50,35,20,.07), rgba(0,0,0,.35)), 0 6px 16px light-dark(rgba(50,35,20,.08), rgba(0,0,0,.28)); }
+.card.dead { box-shadow: none; }
+.card.sel { outline: 3px solid var(--accent); outline-offset: 3px; box-shadow: 0 0 0 9px var(--halo), 0 10px 30px light-dark(rgba(50,35,20,.14), rgba(0,0,0,.45)); z-index: 2; }
+.M { --sex: var(--male); } .K { --sex: var(--female); }
+.av { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700;
+  border: 1.5px solid var(--sex); background: color-mix(in srgb, var(--sex) 16%, var(--surface)); color: var(--fg); }
+.card .tx { min-width: 0; line-height: 1.25; }
+.card b { display: block; font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card small { display: block; font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+
+.panel { background: var(--surface); border-left: 1px solid var(--border); padding: 16px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.panel .who { display: flex; gap: 12px; align-items: center; }
+.panel .who .av { width: 52px; height: 52px; font-size: 16px; border-width: 2px; }
+.panel .who b { display: block; font-size: 16px; line-height: 1.2; }
+.panel .who small { color: var(--muted); font-size: 12.5px; }
+.tabs { display: flex; gap: 14px; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 500; color: var(--muted); }
+.tabs span { padding-bottom: 8px; white-space: nowrap; }
+.tabs span.on { color: var(--accent); font-weight: 600; box-shadow: 0 2px 0 var(--accent); }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; margin: 0; font-size: 13px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 760px) {
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .panel { border-left: 0; border-top: 1px solid var(--border); }
+  .bar nav span:not(.on) { display: none; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Cieplejszy wygląd drzewa: trzy propozycje</h1>
+    <p class="lead">Każda ramka to ten sam fragment aplikacji w innych kolorach. Przełącznik „Dzień / Noc” pokazuje oba motywy. Na końcu obecna „Szałwia” do porównania. Osoby są fikcyjne.</p>
+  </header>
+
+  <section class="prop" data-p="bursztyn">
+    <div class="prop-head">
+      <div><span class="tag">Propozycja 1</span><h2>Bursztyn</h2><p>Miodowe złoto na ciepłym papierze, nad drzewem delikatna poświata jak światło lampy. Nocą ciemny brąz zamiast grafitu.</p></div>
+    </div>
+  </section>
+
+  <section class="prop" data-p="jarzebina">
+    <div class="prop-head">
+      <div><span class="tag">Propozycja 2</span><h2>Jarzębina</h2><p>Czerwień jarzębiny na jasnym lnie. Najmocniejszy kontrast, przyciski i zaznaczenie widać od razu.</p></div>
+    </div>
+  </section>
+
+  <section class="prop" data-p="sliwka">
+    <div class="prop-head">
+      <div><span class="tag">Propozycja 3</span><h2>Śliwka</h2><p>Śliwkowy akcent i złote linie pokrewieństwa. Nocą złoto na ciemnej śliwce, najbardziej efektowna z trzech.</p></div>
+    </div>
+  </section>
+
+  <section class="prop" data-p="szalwia">
+    <div class="prop-head">
+      <div><span class="tag">Dla porównania</span><h2>Szałwia (obecnie)</h2><p>Chłodna zieleń na szarym tle.</p></div>
+    </div>
+  </section>
+
+  <section class="prop">
+    <h2>Co zostaje bez zmian</h2>
+    <ul class="wow">
+      <li>Układ drzewa, rozmiar kart i wielkość liter. Zmieniają się kolory, tło płótna i cienie.</li>
+      <li>Niebieska i różowa obwódka płci, tylko w cieplejszych odcieniach. W Jarzębinie róż przesunięty w stronę fioletu, żeby nie mylił się z czerwonym zaznaczeniem.</li>
+      <li>Ciemny tekst na jasnej karcie (i odwrotnie nocą) z tym samym kontrastem co dziś.</li>
+    </ul>
+    <p class="note">Kroje pisma w ramkach też się różnią (Bursztyn: Figtree, Jarzębina: Inter jak dziś, Śliwka: Plus Jakarta Sans). Można wziąć kolory z jednej propozycji i litery z innej.</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  var W = 168, H = 56;
+  var people = [
+    { n: "Jan Zawada", s: "1921–1994", x: 20, y: 20, g: "M", dead: 1 },
+    { n: "Maria Zawada", s: "z d. Kowal · 1925–2003", x: 212, y: 20, g: "K", dead: 1 },
+    { n: "Stefan Lis", s: "1919–1988", x: 420, y: 20, g: "M", dead: 1 },
+    { n: "Helena Lis", s: "z d. Wrona · 1923–2010", x: 612, y: 20, g: "K", dead: 1 },
+    { n: "Tadeusz Zawada", s: "ur. 1949", x: 212, y: 150, g: "M" },
+    { n: "Anna Zawada", s: "z d. Lis · 1952–2019", x: 404, y: 150, g: "K", dead: 1, sel: 1 },
+    { n: "Katarzyna Nowak", s: "z d. Zawada · ur. 1976", x: 116, y: 290, g: "K" },
+    { n: "Piotr Zawada", s: "ur. 1979", x: 308, y: 290, g: "M" },
+    { n: "Aleksandra Zawada", s: "ur. 1984", x: 500, y: 290, g: "K" }
+  ];
+  // Linie ortogonalne z zaokrąglonymi narożnikami.
+  function path(pts) {
+    var r = 10, d = "M" + pts[0][0] + " " + pts[0][1];
+    for (var i = 1; i < pts.length; i++) {
+      var p = pts[i], q = pts[i + 1], a = pts[i - 1];
+      if (!q) { d += " L" + p[0] + " " + p[1]; break; }
+      var inX = Math.sign(p[0] - a[0]), inY = Math.sign(p[1] - a[1]);
+      var outX = Math.sign(q[0] - p[0]), outY = Math.sign(q[1] - p[1]);
+      d += " L" + (p[0] - inX * r) + " " + (p[1] - inY * r) + " Q" + p[0] + " " + p[1] + " " + (p[0] + outX * r) + " " + (p[1] + outY * r);
+    }
+    return '<path class="ln" d="' + d + '"/>';
+  }
+  var lines = [
+    [[188, 48], [212, 48]], [[588, 48], [612, 48]], [[380, 178], [404, 178]],
+    [[200, 48], [200, 112], [296, 112], [296, 150]],
+    [[600, 48], [600, 112], [488, 112], [488, 150]],
+    [[392, 178], [392, 250], [200, 250], [200, 290]],
+    [[392, 250], [392, 290]],
+    [[392, 178], [392, 250], [584, 250], [584, 290]]
+  ].map(path).join("");
+  var dots = [[200, 48], [600, 48], [392, 178]].map(function (c) { return '<circle class="dot" cx="' + c[0] + '" cy="' + c[1] + '" r="4.5"/>'; }).join("");
+  function ini(n) { return n.split(" ").map(function (w) { return w[0]; }).join(""); }
+  var cards = people.map(function (p) {
+    return '<div class="card ' + p.g + (p.dead ? " dead" : "") + (p.sel ? " sel" : "") + '" style="left:' + p.x + "px;top:" + p.y + 'px">' +
+      '<span class="av">' + ini(p.n) + '</span><span class="tx"><b>' + p.n + (p.dead ? " †" : "") + "</b><small>" + p.s + "</small></span></div>";
+  }).join("");
+  var icon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21V11M12 11H6V8M12 11h6V8"/><circle cx="12" cy="4.5" r="2" fill="currentColor"/><circle cx="6" cy="6" r="2" fill="currentColor"/><circle cx="18" cy="6" r="2" fill="currentColor"/></svg>';
+  var mock =
+    '<div class="bar"><span class="brand">' + icon + 'Drzewo</span><nav><span class="on">Drzewo</span><span>Osoby</span><span>Mapa</span><span>Oś czasu</span></nav><span class="btn">Edytuj</span></div>' +
+    '<div class="body"><div class="scroll"><div class="canvas"><svg width="800" height="370" viewBox="0 0 800 370" aria-hidden="true">' + lines + dots + "</svg>" + cards + "</div></div>" +
+    '<div class="panel K"><div class="who"><span class="av">AZ</span><div><b>Anna Zawada †</b><small>z d. Lis · 1952–2019</small></div></div>' +
+    '<div class="tabs"><span class="on">Życie</span><span>Rodzina</span><span>Zdjęcia</span><span>Grób</span></div>' +
+    '<dl class="facts"><dt>Urodzenie</dt><dd>12 marca 1952, Sandomierz</dd><dt>Ślub</dt><dd>ok. 1975, Sandomierz</dd><dt>Śmierć</dt><dd>3 listopada 2019, Kielce</dd></dl>' +
+    '<div class="acts"><span class="btn">Przodkowie</span><span class="btn ghost">Potomkowie</span><span class="btn ghost">Rodzina</span></div></div></div>';
+
+  var dark = document.documentElement.dataset.theme
+    ? document.documentElement.dataset.theme === "dark"
+    : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  document.querySelectorAll(".prop[data-p]").forEach(function (sec) {
+    var id = sec.dataset.p;
+    var sw = document.createElement("div");
+    sw.className = "switch"; sw.setAttribute("role", "group"); sw.setAttribute("aria-label", "Motyw");
+    sw.innerHTML = '<button type="button" id="dzien-' + id + '">Dzień</button><button type="button" id="noc-' + id + '">Noc</button>';
+    sec.querySelector(".prop-head").appendChild(sw);
+    var m = document.createElement("div");
+    m.className = "mock"; m.dataset.p = id; m.innerHTML = mock;
+    sec.appendChild(m);
+    var b = sw.querySelectorAll("button");
+    function set(isDark, force) {
+      b[0].setAttribute("aria-pressed", String(!isDark)); b[1].setAttribute("aria-pressed", String(isDark));
+      if (force) m.style.colorScheme = isDark ? "dark" : "light";
+    }
+    set(dark, false);
+    b[0].onclick = function () { set(false, true); };
+    b[1].onclick = function () { set(true, true); };
+  });
+})();
+</script>

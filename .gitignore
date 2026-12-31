@@ -1,0 +1,36 @@
+# zależności
+node_modules/
+.pnp
+.pnp.*
+
+# next.js
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# testy
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# środowisko — nigdy nie commituj sekretów
+.env
+.env.*
+!.env.example
+
+# vercel
+.vercel/
+
+# system
+.DS_Store
+*.log
+*.pem
+
+# Magazyn plików lokalny (testy, praca bez Supabase)
+/.data/
+
+# python
+__pycache__/
