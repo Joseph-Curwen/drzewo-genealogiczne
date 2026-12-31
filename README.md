@@ -105,3 +105,7 @@ Do samych badań genealogicznych (poza tą stroną) polecam skill dla Claude
 [genealogy-research](https://github.com/sliday/genealogy-research) autorstwa sliday: pomaga szukać w księgach
 parafialnych i aktach USC, odczytywać stare pismo, pisać do archiwów oraz porządkować wyniki (cytowanie źródeł,
 pliki GEDCOM i CSV). To osobny projekt innego autora; ta strona działa bez niego.
+
+## Licencja
+
+Kod jest dostępny na licencji MIT — zobacz plik `LICENSE`.
