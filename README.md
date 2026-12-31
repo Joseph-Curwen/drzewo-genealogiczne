@@ -1,14 +1,53 @@
-# Drzewo — prywatne drzewo genealogiczne rodziny
+# Drzewo genealogiczne — prywatna strona rodzinna
 
-Strona chroniona hasłem z całym drzewem rodziny na jednym płótnie, mapą miejsc, osią czasu i historią zmian.
-Interfejs po polsku. Stos: Next.js 16 (App Router), TypeScript, Tailwind 4, Supabase Postgres (Drizzle ORM),
-Supabase Storage, React Flow, Leaflet, Vercel.
+Strona internetowa, na której rodzina ogląda i wspólnie uzupełnia swoje drzewo genealogiczne. Jest chroniona hasłem,
+działa na telefonie i komputerze, a cały interfejs jest po polsku.
 
-- Dane przykładowe (fikcyjna rodzina): `docs/sample-family.md`
-- Format importu JSON: `docs/import-format.md`
-- Propozycje wizualne: `docs/design/`
+Założenia: dane rodziny leżą we własnej bazie, a nie w zewnętrznym serwisie; nikt nie zakłada konta — rodzina
+dostaje jedno hasło do oglądania i drugie do edycji; drzewo liczące 150–500 osób mieści się na jednym płótnie.
 
-W repozytorium są wyłącznie dane przykładowe: fikcyjna rodzina i wygenerowane rysunki zamiast zdjęć.
+![Drzewo rodziny na jednym płótnie](docs/zrzuty/drzewo.png)
+
+> Na zrzutach i w repozytorium są wyłącznie dane przykładowe: fikcyjna rodzina Żółkiewskich i Łęckich
+> oraz wygenerowane rysunki zamiast zdjęć.
+
+## Co potrafi
+
+- **Drzewo na jednym płótnie** — własny algorytm układu: pokolenia w wierszach, kilka małżeństw, adopcje,
+  rodzeństwo przyrodnie; zwijanie gałęzi, widok jednej gałęzi lub jednego nazwiska, kolory gałęzi dziadków.
+- **Karta osoby** — daty (także niepewne: „ok. 1890”, „przed 1900”), oś czasu życia, zdjęcia, dokumenty, grób
+  z nawigacją.
+- **Wachlarz przodków i wykres potomków.**
+- **Oś czasu rodziny** z tłem historycznym, kalendarz rocznic, kronika i opowieści.
+- **Mapa miejsc** (OpenStreetMap): urodzenia, śluby, groby, przemieszczanie się rodziny w czasie.
+- **„Kim dla mnie jest?”** — polskie nazwy pokrewieństwa i powinowactwa (stryj, bratowa, pasierb…) ze ścieżką na drzewie.
+- **Galeria i dokumenty** — skany z przepisaną treścią i tłumaczeniem, szukanie w treści, podpisy twarzy.
+- **Edycja dla rodziny** — dodawanie krewnych prosto z drzewa, cofnij/ponów, pełna historia zmian, przywracanie
+  stanu z wybranego dnia.
+- **Import i eksport** — GEDCOM (m.in. z MyHeritage) i JSON, z podglądem zmian i rozpoznawaniem osób już obecnych w drzewie.
+- **Dla starszych i na telefon** — większe litery, motyw dzienny i nocny, samouczek, działanie bez zasięgu.
+
+| Karta osoby | Wachlarz przodków |
+|---|---|
+| ![Karta osoby](docs/zrzuty/karta-osoby.png) | ![Wachlarz przodków](docs/zrzuty/wachlarz.png) |
+
+![Oś czasu rodziny z tłem historycznym](docs/zrzuty/os-czasu.png)
+
+## Dostęp i bezpieczeństwo
+
+- Trzy role: **podgląd**, **edycja** i **administrator** (hasło + kod jednorazowy TOTP). Bez kont i rejestracji.
+- Strona nie jest indeksowana przez wyszukiwarki; bez hasła nie widać żadnych danych.
+- Baza jest dostępna tylko z serwera; zdjęcia leżą w prywatnym magazynie i są podawane przez krótkotrwałe adresy.
+
+Szczegóły techniczne: sekcja „Bezpieczeństwo w skrócie” niżej.
+
+## Technologia
+
+Next.js 16 (App Router) · TypeScript · Tailwind 4 · Supabase Postgres (Drizzle ORM) i Supabase Storage ·
+React Flow · Leaflet + OpenStreetMap · Vitest i Playwright · wdrożenie na Vercel.
+
+Dokumentacja: dane przykładowe — `docs/sample-family.md`, format importu JSON — `docs/import-format.md`,
+projekty wyglądu — `docs/design/`.
 
 ## Uruchomienie lokalne
 
